@@ -115,7 +115,7 @@ If using the Okta service application, the following scopes must be enabled for 
 - okta.factors.read
 - okta.authenticators.read
 
-**Note:** Table `okta_user_type` and `okta_network_zone` doesn't work in Service App authentication mode.
+**Note:** Tables `okta_user_type`, `okta_network_zone` and `okta_device_assurance_policy` don't work in Service App authentication mode.
 
 ## Configuring Okta Credentials
 
