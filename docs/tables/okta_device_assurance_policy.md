@@ -12,7 +12,7 @@ A device assurance policy in Okta defines the posture a device must meet before 
 The `okta_device_assurance_policy` table provides the requirements configured in each device assurance policy. As a security or identity engineer, use this table to audit device posture requirements, for example to confirm that every platform requires disk encryption and a screen lock, or to review the OS version floor. Requirements that do not apply to a platform, or that are not configured, are returned as null.
 
 **Important Notes**
-- Reading device assurance policies requires an API token or OAuth scope that permits reading policies (`okta.policies.read`).
+- This table doesn't work in Service App authentication mode (`client_id` and `private_key`), as the plugin doesn't request the `okta.deviceAssurance.read` scope this API needs. Please use an API token (`token`) instead.
 
 ## Examples
 
@@ -76,7 +76,8 @@ select
 from
   okta_device_assurance_policy
 where
-  screen_lock_type is null;
+  platform in ('ANDROID', 'IOS', 'MACOS', 'WINDOWS')
+  and screen_lock_type is null;
 ```
 
 ```sql+sqlite
@@ -86,11 +87,12 @@ select
 from
   okta_device_assurance_policy
 where
-  screen_lock_type is null;
+  platform in ('ANDROID', 'IOS', 'MACOS', 'WINDOWS')
+  and screen_lock_type is null;
 ```
 
 ### Show the minimum OS version required per platform
-Review the operating system floor each policy enforces. A null value means no minimum is set.
+Review the operating system floor each policy enforces. A null value means the policy doesn't set a fixed minimum version, for example when it uses a dynamic version requirement or, on Windows, `os_version_constraints`.
 
 ```sql+postgres
 select

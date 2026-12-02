@@ -4,9 +4,9 @@ import (
 	"context"
 	"encoding/json"
 
-	"github.com/turbot/steampipe-plugin-sdk/v5/grpc/proto"
-	"github.com/turbot/steampipe-plugin-sdk/v5/plugin"
-	"github.com/turbot/steampipe-plugin-sdk/v5/plugin/transform"
+	"github.com/turbot/steampipe-plugin-sdk/v6/grpc/proto"
+	"github.com/turbot/steampipe-plugin-sdk/v6/plugin"
+	"github.com/turbot/steampipe-plugin-sdk/v6/plugin/transform"
 )
 
 //// TABLE DEFINITION
@@ -16,8 +16,9 @@ func tableOktaDeviceAssurancePolicy() *plugin.Table {
 		Name:        "okta_device_assurance_policy",
 		Description: "Device assurance policies define the device posture requirements (OS version, disk encryption, screen lock, and so on) that a device must meet to access resources protected by an authentication policy.",
 		Get: &plugin.GetConfig{
-			KeyColumns: plugin.SingleColumn("id"),
-			Hydrate:    getOktaDeviceAssurancePolicy,
+			KeyColumns:   plugin.SingleColumn("id"),
+			Hydrate:      getOktaDeviceAssurancePolicy,
+			IgnoreConfig: &plugin.IgnoreConfig{ShouldIgnoreErrorFunc: isNotFoundError([]string{"404 Not Found"})},
 		},
 		List: &plugin.ListConfig{
 			Hydrate: listOktaDeviceAssurancePolicies,
@@ -38,7 +39,7 @@ func tableOktaDeviceAssurancePolicy() *plugin.Table {
 
 			// JSON Columns
 			{Name: "disk_encryption_type", Type: proto.ColumnType_JSON, Description: "Disk encryption types the device must use, as an object with an `include` list. Applies to ANDROID, MACOS, and WINDOWS."},
-			{Name: "os_version", Type: proto.ColumnType_JSON, Description: "Minimum operating system version required, as an object with a `minimum` value."},
+			{Name: "os_version", Type: proto.ColumnType_JSON, Description: "Operating system version required, as an object with either a fixed `minimum` value or a `dynamicVersionRequirement` (for example, latest major or minor versions)."},
 			{Name: "os_version_constraints", Type: proto.ColumnType_JSON, Description: "Per-major-version operating system constraints. Applies to WINDOWS."},
 			{Name: "screen_lock_type", Type: proto.ColumnType_JSON, Description: "Screen lock types the device must use, as an object with an `include` list (for example BIOMETRIC, PASSCODE)."},
 			{Name: "third_party_signal_providers", Type: proto.ColumnType_JSON, Description: "Third-party signal provider requirements (for example endpoint security integrations)."},
