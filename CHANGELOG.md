@@ -1,3 +1,14 @@
+## v1.4.0 [2026-12-02]
+
+_What's new?_
+
+- New tables added
+  - [okta_device_assurance_policy](https://hub.steampipe.io/plugins/turbot/okta/tables/okta_device_assurance_policy) ([#215](https://github.com/turbot/steampipe-plugin-okta/pull/215)) (Thanks [@vthiery](https://github.com/vthiery) for the contribution!)
+
+_Bug fixes_
+
+- Fixed the `okta_factor` table to return factors of types the Okta SDK does not support, e.g., `signed_nonce` (Okta Verify with FastPass), instead of dropping them. Getting a factor by an `id` that does not exist now returns no rows instead of an error. ([#213](https://github.com/turbot/steampipe-plugin-okta/pull/213)) (Thanks [@vthiery](https://github.com/vthiery) for the contribution!)
+
 ## v1.3.0 [2026-11-13]
 
 _Dependencies_
